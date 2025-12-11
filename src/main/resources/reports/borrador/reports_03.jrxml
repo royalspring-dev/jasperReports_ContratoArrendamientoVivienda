@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rental_contract"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="515"
+              leftMargin="40"
+              rightMargin="40"
+              topMargin="40"
+              bottomMargin="40"
+              uuid="12345678-1234-1234-1234-123456789012">
+
+    <!-- DECLARACIÓN DE PARÁMETROS -->
+    <!-- Parámetros recibidos desde el servicio Java -->
+    <parameter name="contractId" class="java.lang.Long"/>
+    <parameter name="landlord" class="java.lang.String"/>
+    <parameter name="tenant" class="java.lang.String"/>
+    <parameter name="address" class="java.lang.String"/>
+    <parameter name="rent" class="java.math.BigDecimal"/>
+    <parameter name="paymentDay" class="java.lang.Integer"/>
+    <parameter name="termMonths" class="java.lang.Integer"/>
+    <parameter name="deposit" class="java.math.BigDecimal"/>
+    <parameter name="utilities" class="java.lang.String"/>
+    <parameter name="clauses" class="java.lang.String"/>
+    <parameter name="contractDate" class="java.lang.String"/>
+
+    <!-- SECCIÓN DE TÍTULO DEL DOCUMENTO -->
+    <!-- Encabezado principal con el título del contrato -->
+    <title>
+        <band height="80" splitType="Stretch">
+            <!-- Título principal centrado -->
+            <textField>
+                <reportElement x="0" y="10" width="515" height="30" uuid="title-uuid-001"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["CONTRATO DE ARRENDAMIENTO"]]></textFieldExpression>
+            </textField>
+
+            <!-- Número de contrato -->
+            <textField>
+                <reportElement x="0" y="50" width="515" height="20" uuid="contract-id-uuid-002"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["N° " + $P{contractId}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- SECCIÓN DE PARTES DEL CONTRATO -->
+    <!-- Información del arrendador y arrendatario -->
+    <pageHeader>
+        <band height="120" splitType="Stretch">
+            <!-- Fecha del contrato -->
+            <staticText>
+                <reportElement x="0" y="0" width="515" height="20" uuid="date-label-uuid-003"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[En la ciudad, a]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="80" y="0" width="200" height="20" uuid="date-value-uuid-004"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{contractDate}]]></textFieldExpression>
+            </textField>
+
+            <!-- Línea separadora -->
+            <line>
+                <reportElement x="0" y="30" width="515" height="1" uuid="line-uuid-005"/>
+            </line>
+
+            <!-- Información del Arrendador -->
+            <staticText>
+                <reportElement x="0" y="40" width="100" height="20" uuid="landlord-label-uuid-006"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ARRENDADOR:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="100" y="40" width="415" height="20" uuid="landlord-value-uuid-007"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{landlord}]]></textFieldExpression>
+            </textField>
+
+            <!-- Información del Arrendatario -->
+            <staticText>
+                <reportElement x="0" y="70" width="100" height="20" uuid="tenant-label-uuid-008"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ARRENDATARIO:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="100" y="70" width="415" height="20" uuid="tenant-value-uuid-009"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{tenant}]]></textFieldExpression>
+            </textField>
+
+            <!-- Línea separadora -->
+            <line>
+                <reportElement x="0" y="110" width="515" height="1" uuid="line-uuid-010"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <!-- SECCIÓN DE CLÁUSULAS Y CONDICIONES -->
+    <!-- Detalle del contrato con todas las cláusulas -->
+    <detail>
+        <band height="600" splitType="Stretch">
+
+            <!-- CLÁUSULA PRIMERA: Objeto del contrato -->
+            <staticText>
+                <reportElement x="0" y="10" width="515" height="20" uuid="clause-1-title-uuid-011"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[PRIMERA: OBJETO DEL CONTRATO]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="30" width="100" height="20" uuid="address-label-uuid-012"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Dirección del inmueble:]]></text>
+            </staticText>
+
+            <textField textAdjust="StretchHeight">
+                <reportElement x="100" y="30" width="415" height="20" uuid="address-value-uuid-013"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{address}]]></textFieldExpression>
+            </textField>
+
+            <!-- CLÁUSULA SEGUNDA: Renta mensual -->
+            <staticText>
+                <reportElement x="0" y="70" width="515" height="20" uuid="clause-2-title-uuid-014"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[SEGUNDA: RENTA MENSUAL]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="90" width="100" height="20" uuid="rent-label-uuid-015"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Monto mensual:]]></text>
+            </staticText>
+
+            <textField pattern="#,##0.00">
+                <reportElement x="100" y="90" width="150" height="20" uuid="rent-value-uuid-016"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["$" + $P{rent}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="110" width="100" height="20" uuid="payment-day-label-uuid-017"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Día de pago:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="100" y="110" width="150" height="20" uuid="payment-day-value-uuid-018"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Día " + $P{paymentDay} + " de cada mes"]]></textFieldExpression>
+            </textField>
+
+            <!-- CLÁUSULA TERCERA: Plazo del contrato -->
+            <staticText>
+                <reportElement x="0" y="150" width="515" height="20" uuid="clause-3-title-uuid-019"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[TERCERA: PLAZO DEL CONTRATO]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="170" width="100" height="20" uuid="term-label-uuid-020"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Duración:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="100" y="170" width="200" height="20" uuid="term-value-uuid-021"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{termMonths} + " meses"]]></textFieldExpression>
+            </textField>
+
+            <!-- CLÁUSULA CUARTA: Depósito de garantía -->
+            <staticText>
+                <reportElement x="0" y="210" width="515" height="20" uuid="clause-4-title-uuid-022"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[CUARTA: DEPÓSITO DE GARANTÍA]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="230" width="100" height="20" uuid="deposit-label-uuid-023"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Monto del depósito:]]></text>
+            </staticText>
+
+            <textField pattern="#,##0.00">
+                <reportElement x="100" y="230" width="150" height="20" uuid="deposit-value-uuid-024"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["$" + $P{deposit}]]></textFieldExpression>
+            </textField>
+
+            <!-- CLÁUSULA QUINTA: Servicios y suministros -->
+            <staticText>
+                <reportElement x="0" y="270" width="515" height="20" uuid="clause-5-title-uuid-025"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[QUINTA: SERVICIOS Y SUMINISTROS]]></text>
+            </staticText>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement x="0" y="290" width="515" height="40" uuid="utilities-value-uuid-026"/>
+                <textElement textAlignment="Justified">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{utilities} != null ? $P{utilities} : "No se especifican servicios adicionales."]]></textFieldExpression>
+            </textField>
+
+            <!-- CLÁUSULA SEXTA: Cláusulas adicionales -->
+            <staticText>
+                <reportElement x="0" y="350" width="515" height="20" uuid="clause-6-title-uuid-027"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[SEXTA: CLÁUSULAS ADICIONALES]]></text>
+            </staticText>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement x="0" y="370" width="515" height="100" uuid="clauses-value-uuid-028"/>
+                <textElement textAlignment="Justified">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{clauses} != null ? $P{clauses} : "No se especifican cláusulas adicionales."]]></textFieldExpression>
+            </textField>
+
+            <!-- SECCIÓN DE FIRMAS -->
+            <!-- Espacio para las firmas de las partes -->
+            <staticText>
+                <reportElement x="0" y="500" width="515" height="20" uuid="signature-title-uuid-029"/>
+                <textElement textAlignment="Center">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[FIRMAS]]></text>
+            </staticText>
+
+            <!-- Línea de firma del arrendador -->
+            <line>
+                <reportElement x="30" y="560" width="200" height="1" uuid="landlord-sign-line-uuid-030"/>
+            </line>
+
+            <staticText>
+                <reportElement x="30" y="565" width="200" height="20" uuid="landlord-sign-label-uuid-031"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[Firma del Arrendador]]></text>
+            </staticText>
+
+            <!-- Línea de firma del arrendatario -->
+            <line>
+                <reportElement x="285" y="560" width="200" height="1" uuid="tenant-sign-line-uuid-032"/>
+            </line>
+
+            <staticText>
+                <reportElement x="285" y="565" width="200" height="20" uuid="tenant-sign-label-uuid-033"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[Firma del Arrendatario]]></text>
+            </staticText>
+        </band>
+    </detail>
+
+    <!-- SECCIÓN DE PIE DE PÁGINA -->
+    <!-- Número de página -->
+    <pageFooter>
+        <band height="30" splitType="Stretch">
+            <textField>
+                <reportElement x="200" y="5" width="115" height="20" uuid="page-number-uuid-034"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

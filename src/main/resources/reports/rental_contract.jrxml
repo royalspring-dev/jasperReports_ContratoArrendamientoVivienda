@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 6.21.5  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rental_contract" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40" uuid="fa42d962-e643-4e99-9d9a-aac596cf4d36">
+	<parameter name="contractId" class="java.lang.Long"/>
+	<parameter name="landlord" class="java.lang.String"/>
+	<parameter name="tenant" class="java.lang.String"/>
+	<parameter name="address" class="java.lang.String"/>
+	<parameter name="rent" class="java.math.BigDecimal"/>
+	<parameter name="paymentDay" class="java.lang.Integer"/>
+	<parameter name="termMonths" class="java.lang.Integer"/>
+	<parameter name="deposit" class="java.math.BigDecimal"/>
+	<parameter name="utilities" class="java.lang.String"/>
+	<parameter name="clauses" class="java.lang.String"/>
+	<parameter name="contractDate" class="java.lang.String"/>
+	<title>
+		<band height="80" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="10" width="515" height="30" uuid="4ebe2444-c0ad-4966-beeb-689ced89086f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CONTRATO DE ARRENDAMIENTO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="50" width="515" height="20" uuid="5628afce-e288-4595-b9ae-1c11f6763541"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["N° " + $P{contractId}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="120" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="20" uuid="e8dc7111-306b-4ef5-a4e1-fb807c4554c4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[En la ciudad, a]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="80" y="0" width="200" height="20" uuid="832f6524-e087-4175-a927-91a3d8ebb371"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{contractDate}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="30" width="515" height="1" uuid="8be3a4c5-712f-4c90-85f9-c4129b6fdc3f"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="40" width="100" height="20" uuid="62babd3b-bb7d-4e7a-af2b-ab76c788004b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ARRENDADOR:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="40" width="415" height="20" uuid="feba6e1b-804d-4d11-8f2b-73c8db34ab2b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{landlord}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="70" width="100" height="20" uuid="ed5cc7f6-6ad6-4f76-819c-5f1f058ab343"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ARRENDATARIO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="70" width="415" height="20" uuid="b48cded6-2505-4fab-9424-af5bf107544b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tenant}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="110" width="515" height="1" uuid="3a6e6f1c-78e0-48ed-aa01-02feb9cf613c"/>
+			</line>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="600" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="10" width="515" height="20" uuid="3e44ba3a-e5a9-4568-8c00-f28179f0ea7c"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PRIMERA: OBJETO DEL CONTRATO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="30" width="100" height="20" uuid="e5884112-e827-48fa-84f3-4a114c0215ab"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Dirección del inmueble:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="100" y="30" width="415" height="20" uuid="69b8df3a-e9bf-45ee-9e37-c54ec96b84b6"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{address}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="70" width="515" height="20" uuid="bf1baac8-5d24-4f51-8ff7-df105f1aa8fe"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SEGUNDA: RENTA MENSUAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="90" width="100" height="20" uuid="4580e952-175c-4958-a08d-0da9d96d41b6"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Monto mensual:]]></text>
+			</staticText>
+			<textField pattern="#,##0.00">
+				<reportElement x="100" y="90" width="150" height="20" uuid="9ce6398d-3422-4e09-901b-1e61c79174b0"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["$" + $P{rent}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="110" width="100" height="20" uuid="ddd374df-fa66-424f-a2d8-710b2c293439"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Día de pago:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="110" width="150" height="20" uuid="03ab85c0-6022-46ce-9020-82a6eda0ddf0"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Día " + $P{paymentDay} + " de cada mes"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="150" width="515" height="20" uuid="fd212b29-ca37-4864-b355-4a953af81084"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TERCERA: PLAZO DEL CONTRATO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="170" width="100" height="20" uuid="cb35ac92-7dca-4ab6-b9dc-10343f9dbccb"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Duración:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="170" width="200" height="20" uuid="fe6e9781-7a09-4ca6-a820-bcff20e3b518"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{termMonths} + " meses"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="210" width="515" height="20" uuid="ca192ce6-d40d-4c09-8215-505964206c02"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CUARTA: DEPÓSITO DE GARANTÍA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="230" width="100" height="20" uuid="23802521-5113-4397-a19a-c8b0aec68fea"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Monto del depósito:]]></text>
+			</staticText>
+			<textField pattern="#,##0.00">
+				<reportElement x="100" y="230" width="150" height="20" uuid="4702f543-58e0-4bb6-ba38-9c7459214b61"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["$" + $P{deposit}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="270" width="515" height="20" uuid="5614c3e0-f93c-4654-a48f-7fff52349fb5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[QUINTA: SERVICIOS Y SUMINISTROS]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="290" width="515" height="40" uuid="97e18567-9293-4949-ad8c-27c1fb081082"/>
+				<textElement textAlignment="Justified">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{utilities} != null ? $P{utilities} : "No se especifican servicios adicionales."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="350" width="515" height="20" uuid="126a5adb-538b-421e-9edc-6e4d44f4f16b"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SEXTA: CLÁUSULAS ADICIONALES]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="370" width="515" height="100" uuid="262b3aee-8324-4627-b142-ad888f096fb1"/>
+				<textElement textAlignment="Justified">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{clauses} != null ? $P{clauses} : "No se especifican cláusulas adicionales."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="500" width="515" height="20" uuid="dd139cbb-e242-4198-8ea6-4c5af3e4a540"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FIRMAS]]></text>
+			</staticText>
+			<line>
+				<reportElement x="30" y="560" width="200" height="1" uuid="d20b80fc-1707-407c-89c1-6d8440d80038"/>
+			</line>
+			<staticText>
+				<reportElement x="30" y="565" width="200" height="20" uuid="08fff267-e1b8-475f-a849-99b753bffb0b"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Firma del Arrendador]]></text>
+			</staticText>
+			<line>
+				<reportElement x="285" y="560" width="200" height="1" uuid="92c7d15c-93ab-4014-abc5-9875eea5e130"/>
+			</line>
+			<staticText>
+				<reportElement x="285" y="565" width="200" height="20" uuid="97ae1910-7fdb-49c3-b23a-9d59c0ad00e8"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Firma del Arrendatario]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="200" y="5" width="115" height="20" uuid="f3165e21-7953-445a-afc0-f762a07c1a26"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
